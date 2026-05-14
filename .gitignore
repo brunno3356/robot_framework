@@ -1,0 +1,28 @@
+# Robot Framework Results
+results/
+output.xml
+log.html
+report.html
+
+# Screenshots
+selenium-screenshot-*.png
+screenshot-*.png
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Virtual Environment
+venv/
+.env/
+
+# IDE
+.idea/
+.vscode/
+*.code-workspace
+
+# OS
+Thumbs.db
+.DS_Store

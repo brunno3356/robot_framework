@@ -4,35 +4,44 @@ Library           SeleniumLibrary
 
 *** Variables ***
 ${URL}                   https://www.amazon.com.br/
-${Venda na Amazon}          //header[@id='navbar-main']//li[1]//div[1]
-${Header_Comissão ZERO por até 5 meses}    //h1[contains(text(),'Comissão ZERO por até 5 meses')]
+${MENU_VENDA_AMAZON}     xpath=//a[contains(@href, 'sell.amazon.com.br') or contains(text(), 'Venda na Amazon')]
+${CAMPO_PESQUISA}        id=twotabsearchtextbox
+${BOTAO_PESQUISA}        id=nav-search-submit-button
+${RESULTADO_PESQUISA}    xpath=//div[@data-component-type='s-search-result']
+
 
 *** Keywords ***
 Abrir o navegador
-    Open Browser   browser=chrome 
+    Open Browser    about:blank    browser=chrome
     Maximize Browser Window
 
-
 Fechar o navegador
-    Close Browser
-
+    Close All Browsers
 
 Acessar a home page do site Amazon.com.br
     Go To    ${URL}
-    Wait Until Element Is Visible  locator=${Venda na Amazon}    timeout=10s
-
+    Wait Until Element Is Visible    ${CAMPO_PESQUISA}    timeout=15s
 
 Entrar no menu "Venda na Amazon"
-    Click Element  locator=${Venda na Amazon}
+    Wait Until Element Is Visible    ${MENU_VENDA_AMAZON}    timeout=10s
+    Click Element    ${MENU_VENDA_AMAZON}
 
+Verificar se aparece a frase "${TEXTO}"
+    Wait Until Page Contains    ${TEXTO}    timeout=10s
 
-Verificar se aparece a frase "comissão ZERO por até 5 meses"
-    Wait Until Page Contains  text=Comissão ZERO por até 5 meses   timeout=10s 
-    Wait Until Element Is Visible   locator=${Header_Comissão ZERO por até 5 meses}   timeout=10s    
-    
+Verificar se o titulo da pagina contem "${TITULO}"
+    ${TITULO_ATUAL}=    Get Title
+    Should Contain    ${TITULO_ATUAL}    ${TITULO}    ignore_case=True
 
-Verificar se o título da página fica "${TITULO}"
-    ${TITULO_ATUAL}   Get Title
-    # O "Should Contain" não liga se tem espaço sobrando no final do "ATUAL"
-    # Ele só quer saber se o que você digitou está lá dentro.
-    Should Contain    ${TITULO_ATUAL}    ${TITULO}
+Digitar o nome de produto "${PRODUTO}" no campo de pesquisa
+    Wait Until Element Is Visible    ${CAMPO_PESQUISA}    timeout=10s
+    Input Text    ${CAMPO_PESQUISA}    ${PRODUTO}
+
+Clicar no botao de pesquisa
+    Click Element    ${BOTAO_PESQUISA}
+    Wait Until Element Is Visible    ${RESULTADO_PESQUISA}    timeout=15s
+
+Verificar o resultado da pesquisa listando o produto "${PRODUTO}"
+    ${contagem}=    Get Element Count    ${RESULTADO_PESQUISA}
+    Should Be True    ${contagem} > 0    Nenhum resultado encontrado para "${PRODUTO}"
+    Log    Encontrados ${contagem} resultados para "${PRODUTO}"

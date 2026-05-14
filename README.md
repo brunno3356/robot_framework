@@ -43,32 +43,27 @@ Este projeto demonstra habilidades práticas em:
 
 ```
 Web Testing/
-│
-├── 📁 tests/                          # Suítes de teste
-│   ├── 📁 web/                        # Testes Web E2E (Selenium)
-│   │   ├── amazon_home.robot          # 4 cenários — Home Page
-│   │   ├── amazon_pesquisa.robot      # 5 cenários — Pesquisa de Produtos
-│   │   ├── amazon_departamentos.robot # 4 cenários — Navegação Departamentos
-│   │   └── amazon_carrinho.robot      # 4 cenários — Carrinho de Compras
-│   │
-│   └── 📁 api/                        # Testes de API REST
-│       └── api_tests.robot            # 10 cenários — CRUD completo
-│
-├── 📁 resources/                      # Keywords e Page Objects
-│   ├── 📁 pages/                      # Page Objects (Web)
-│   │   ├── common.robot               # Keywords compartilhadas
-│   │   ├── home_page.robot            # Locators & Keywords — Home
-│   │   ├── pesquisa_page.robot        # Locators & Keywords — Pesquisa
-│   │   ├── departamento_page.robot    # Locators & Keywords — Departamentos
-│   │   └── carrinho_page.robot        # Locators & Keywords — Carrinho
-│   │
-│   └── 📁 api/                        # Resources de API
-│       └── api_resources.robot        # Keywords HTTP reutilizáveis
-│
-├── 📁 results/                        # Relatórios gerados (gitignored)
-├── requirements.txt                   # Dependências Python
-├── .gitignore                         # Arquivos ignorados pelo Git
-└── README.md                          # Documentação do projeto
+├── tests/
+│   ├── web/
+│   │   ├── amazon_home.robot             # 4 cenários — Home Page
+│   │   ├── amazon_pesquisa.robot         # 5 cenários — Pesquisa de Produtos
+│   │   ├── amazon_departamentos.robot    # 4 cenários — Navegação Departamentos
+│   │   └── amazon_carrinho.robot         # 4 cenários — Carrinho de Compras
+│   └── api/
+│       └── api_tests.robot               # 10 cenários — CRUD completo
+├── resources/
+│   ├── pages/
+│   │   ├── common.robot                  # Keywords compartilhadas
+│   │   ├── home_page.robot              # Locators e Keywords — Home
+│   │   ├── pesquisa_page.robot          # Locators e Keywords — Pesquisa
+│   │   ├── departamento_page.robot      # Locators e Keywords — Departamentos
+│   │   └── carrinho_page.robot          # Locators e Keywords — Carrinho
+│   └── api/
+│       └── api_resources.robot           # Keywords HTTP reutilizáveis
+├── results/                              # Relatórios gerados (gitignored)
+├── requirements.txt                      # Dependências Python
+├── .gitignore                            # Arquivos ignorados pelo Git
+└── README.md                             # Documentação do projeto
 ```
 
 ---
@@ -78,7 +73,7 @@ Web Testing/
 ### 🌐 Testes Web — Amazon.com.br (17 cenários)
 
 | Suite | Cenário | Tag | Tipo |
-|-------|---------|-----|------|
+|:------|:--------|:----|:-----|
 | **Home Page** | Acessar a home page com sucesso | `critical` | Smoke |
 | **Home Page** | Verificar campo de pesquisa disponível | `pesquisa` | Funcional |
 | **Home Page** | Verificar menu principal visível | `navegacao` | Funcional |
@@ -100,24 +95,24 @@ Web Testing/
 ### 🔌 Testes de API — JSONPlaceholder (10 cenários)
 
 | Cenário | Método | Endpoint | Validação |
-|---------|--------|----------|-----------|
-| Buscar lista de posts | `GET` | `/posts` | Status 200, 100 posts |
-| Buscar post por ID | `GET` | `/posts/1` | Status 200, campos id/title/body/userId |
-| Buscar comentários com query params | `GET` | `/comments?postId=1` | Status 200, filtro correto |
-| Validar schema de usuário | `GET` | `/users/1` | Status 200, 8 campos obrigatórios |
-| Buscar todos os álbuns | `GET` | `/albums` | Status 200, lista não vazia |
-| Criar novo post | `POST` | `/posts` | Status 201, título correto, ID gerado |
-| Criar post com dados completos | `POST` | `/posts` | Status 201, userId correto |
-| Atualizar post existente | `PUT` | `/posts/1` | Status 200, título atualizado |
-| Atualizar post parcialmente | `PATCH` | `/posts/1` | Status 200, campo alterado |
-| Remover post | `DELETE` | `/posts/1` | Status 200 |
+|:--------|:-------|:---------|:----------|
+| Buscar lista de posts | `GET` | /posts | Status 200, 100 posts |
+| Buscar post por ID | `GET` | /posts/1 | Status 200, campos id/title/body/userId |
+| Buscar comentários com query params | `GET` | /comments?postId=1 | Status 200, filtro correto |
+| Validar schema de usuário | `GET` | /users/1 | Status 200, 8 campos obrigatórios |
+| Buscar todos os álbuns | `GET` | /albums | Status 200, lista não vazia |
+| Criar novo post | `POST` | /posts | Status 201, título correto, ID gerado |
+| Criar post com dados completos | `POST` | /posts | Status 201, userId correto |
+| Atualizar post existente | `PUT` | /posts/1 | Status 200, título atualizado |
+| Atualizar post parcialmente | `PATCH` | /posts/1 | Status 200, campo alterado |
+| Remover post | `DELETE` | /posts/1 | Status 200 |
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
 | Tecnologia | Versão | Finalidade |
-|------------|--------|------------|
+|:-----------|:-------|:-----------|
 | [Robot Framework](https://robotframework.org/) | 7.4.2 | Framework de automação |
 | [SeleniumLibrary](https://robotframework.org/SeleniumLibrary/) | 6.8.0 | Automação web (browser) |
 | [RequestsLibrary](https://marketsquare.github.io/robotframework-requests/) | 0.9.7 | Testes de API REST |
@@ -149,21 +144,21 @@ pip install -r requirements.txt
 ### Executar os Testes
 
 ```bash
-# 🔌 Executar apenas testes de API (não precisa de browser)
+# Executar apenas testes de API (não precisa de browser)
 robot --outputdir results tests/api/
 
-# 🌐 Executar apenas testes Web
+# Executar apenas testes Web
 robot --outputdir results tests/web/
 
-# 🧪 Executar TODOS os testes
+# Executar TODOS os testes
 robot --outputdir results tests/
 
-# 🏷️ Executar por tag
+# Executar por tag
 robot --outputdir results --include critical tests/
 robot --outputdir results --include smoke tests/
 robot --outputdir results --include api tests/
 
-# 📁 Executar suite específica
+# Executar suite específica
 robot --outputdir results tests/web/amazon_pesquisa.robot
 robot --outputdir results tests/api/api_tests.robot
 ```
@@ -171,9 +166,10 @@ robot --outputdir results tests/api/api_tests.robot
 ### Relatórios
 
 Após a execução, os relatórios são gerados automaticamente na pasta `results/`:
-- 📊 **report.html** — Relatório visual resumido
-- 📋 **log.html** — Log detalhado de cada keyword
-- 📄 **output.xml** — Dados brutos para integração
+
+- 📊 `report.html` — Relatório visual resumido
+- 📋 `log.html` — Log detalhado de cada keyword
+- 📄 `output.xml` — Dados brutos para integração
 
 ---
 
@@ -199,11 +195,11 @@ Cada página do site possui seu arquivo de **resources** com:
 
 ```
 resources/pages/
-├── common.robot           → Keywords compartilhadas
-├── home_page.robot        → Elementos da Home
-├── pesquisa_page.robot    → Elementos de Pesquisa
-├── departamento_page.robot → Elementos de Departamentos
-└── carrinho_page.robot    → Elementos do Carrinho
+├── common.robot              → Keywords compartilhadas
+├── home_page.robot           → Elementos da Home
+├── pesquisa_page.robot       → Elementos de Pesquisa
+├── departamento_page.robot   → Elementos de Departamentos
+└── carrinho_page.robot       → Elementos do Carrinho
 ```
 
 ### 🔑 Keywords Parametrizadas
@@ -228,7 +224,8 @@ Verificar Que Os Resultados Contêm "${PRODUTO}"
 
 **Erro**:
 ```
-'Comece a Vender na Amazon | Amazon.com.br ' does not contain 'Comece a Vender na Amazon | Amazon.com.br '
+'Comece a Vender na Amazon | Amazon.com.br ' does not contain
+'Comece a Vender na Amazon | Amazon.com.br '
 ```
 
 **Causa Raiz**: O título esperado no arquivo `.robot` continha **caracteres Unicode invisíveis** (non-breaking spaces ou zero-width characters) copiados do navegador, que são visualmente idênticos a espaços normais mas possuem encoding diferente.
@@ -243,7 +240,7 @@ Verificar Que Os Resultados Contêm "${PRODUTO}"
 ## 👨‍💻 Autor
 
 | | |
-|---|---|
+|:---|:---|
 | **Nome** | Brunno |
 | **GitHub** | [@brunno3356](https://github.com/brunno3356) |
 | **Projeto** | Robot Framework — Amazon.com.br |
